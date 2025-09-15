@@ -1,0 +1,406 @@
+/* LoginForm.css */
+
+:root {
+    --primary-color: #4a90e2;
+    --primary-dark: #357ABD;
+    --error-color: #e74c3c;
+    --success-color: #27ae60;
+    --background-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --input-bg: #f5f7fa;
+    --input-border: #ccc;
+    --input-focus-border: var(--primary-color);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background-gradient);
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    background: #fff;
+    max-width: 500px;
+    width: 150%;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+h1,
+h2 {
+    margin-bottom: 25px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    letter-spacing: 1px;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+label {
+    font-weight: 600;
+    color: #333;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+select {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1.8px solid var(--input-border);
+    font-size: 15px;
+    transition: border-color 0.3s ease;
+    cursor: pointer;
+}
+
+select:hover,
+select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="text"] {
+    padding: 14px 16px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1.8px solid var(--input-border);
+    background-color: var(--input-bg);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    letter-spacing: 0.03em;
+}
+
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="password"]:focus,
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 8px var(--primary-color);
+    outline: none;
+}
+
+.captcha-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 15px 0 0 0;
+}
+
+.captcha-box {
+    flex: 1;
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 14px;
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #f0f0f0 0%, #d6d6d6 100%);
+    border-radius: 10px;
+    color: #444;
+    user-select: none;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    50% {
+        text-shadow: 0 2px 8px rgba(74, 144, 226, 0.6);
+    }
+}
+
+.captcha-container button {
+    margin-left: 15px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+.captcha-container button:hover {
+    color: var(--primary-dark);
+}
+
+input[placeholder="Enter CAPTCHA"] {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-weight: 700;
+    font-size: 18px;
+    padding-left: 12px;
+}
+
+.button {
+    padding: 14px 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    background: var(--primary-color);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.35s ease;
+    box-shadow: 0 8px 20px rgba(74, 144, 226, 0.3);
+}
+
+.button:hover {
+    background-color: var(--primary-dark);
+    box-shadow: 0 10px 30px rgba(53, 122, 189, 0.5);
+}
+
+p {
+    font-size: 14px;
+    margin-top: 20px;
+    color: #666;
+}
+
+p[style*="cursor: pointer"] {
+    color: var(--primary-color);
+    font-weight: 600;
+    user-select: none;
+}
+
+p[style*="cursor: pointer"]:hover {
+    text-decoration: underline;
+}
+
+p[style*="color: red"] {
+    font-weight: 600;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+p[style*="color: green"] {
+    font-weight: 700;
+    font-size: 16px;
+}
+
+.forgot-password {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    .captcha-box {
+        font-size: 20px;
+        letter-spacing: 10px;
+    }
+
+    input[type="email"],
+    input[type="tel"],
+    input[type="password"],
+    input[type="text"] {
+        font-size: 14px;
+        padding: 12px 14px;
+    }
+
+    .button {
+        font-size: 16px;
+        padding: 12px 0;
+    }
+}
+
+/* layout css ---------------------------------------------*/
+/* Layout body: Sidebar + Content */
+.layout-body {
+    display: flex;
+    flex: 1;
+    margin-top: 100px;
+    /* for fixed header */
+    margin-bottom: 60px;
+    /* for fixed footer */
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* Sidebar now 25% */
+.sidebar {
+    width: 25%;
+    background-color: #343a40;
+    color: white;
+    height: calc(100vh - 160px);
+    /* 100vh - header (100) - footer (60) */
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Main content now 75% */
+.layout-content {
+    width: 75%;
+    padding: 40px;
+    background-color: #f8f9fa;
+    overflow-y: auto;
+    height: calc(100vh - 160px);
+    /* same as sidebar */
+}
+
+/* Fixed Header */
+/* --- HERB Top Navigation - Stylish Header --- */
+.HERB-Top-Nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 90px;
+    background: linear-gradient(90deg, #0f2027, #203a43, #0f2027);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    box-shadow: 0 4px 20px rgba(247, 233, 233, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    /* transition: background-color 0.3s ease, box-shadow 0.3s ease; */
+}
+
+.HERB-Top-Nav:hover {
+    background: linear-gradient(90deg, #1c1c1c, #2e2e2e, #3f3f3f);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+}
+
+.company-name {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.title_H {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sub-title_H {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 400;
+    opacity: 0.8;
+}
+
+/* Icons */
+.icon-size-header {
+    color: #ffffffcc;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.icon-size-header:hover {
+    color: #1de9b6;
+}
+
+/* Treasury ID */
+.treasury-id-container {
+    color: #ffffff;
+    font-weight: 500;
+    position: relative;
+    user-select: none;
+}
+
+.logout-container {
+    background: #ffffff;
+    border: 1px solid #ddd;
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-top: 6px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.logout-button {
+    color: #dc3545;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logout-button:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Logo Styling */
+.HERB-Top-Nav img {
+    border-radius: 6px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Fixed Footer */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background-color: #f1f1f1;
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid #ddd;
+    z-index: 1000;
+}
+
+/* Ensure html/body/root are full height */
+html,
+body,
+#root {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .layout-body {
+        flex-direction: column;
+    }
+
+    .sidebar,
+    .layout-content {
+        width: 100%;
+        height: auto;
+    }
+}
